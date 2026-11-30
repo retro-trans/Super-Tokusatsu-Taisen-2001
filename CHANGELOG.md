@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.9.11 (2026-11-30)
+- Published v0.9.11 with exactly two bare original/public-v0.9.9 patches, the matching optional native-font compatibility ZIP and instructions (21 verified assets). Patch round trips, uploaded/downloaded hashes, official package registration and all 11 previous Automatic routes pass. Historical and unrelated catalog records are preserved. See `docs/releases/v0.9.11.md`.
 - Fix issue #9: add the missing separator to the Lab's assigned/withdrawn/develop/produce suffixes, so the scientist popup reads "Dr. Sahara assigned.". Update the main and compressed database copies through four translation overrides; retain existing names, wording, costs and confirmation behavior.
 - Reproduce the old joined text with the native confirmation renderer and verify the corrected three-pixel space in actual font packets. All 234 prompt cases fit (21 scientists, 48 catalog names); the maximum right edge is x=207 inside the x=256 content limit. The English-only rebuild and 468 native-sector EDC/ECC checks pass. All raw game bytes outside MAPMAIN match v0.9.10, preserving the issue #8 caption-cache fix, executable, font, movies/audio and saves. Both title copies show v0.9.11 and github.com/retro-trans.
 - Local upgrades from public v0.9.9 (142,333 bytes) and local v0.9.10 (13,097 bytes) round-trip to SHA-256 00af1da2fccb49a6085cbd48ba014f3ea927f7d674d3010795680f9a3130bbba. See `docs/issues_0.9.11.md`. Emulator confirmation remains pending; release requested 2026-11-30.
