@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.9.11 (2026-11-30)
+- Fix issue #9: add the missing separator to the Lab's assigned/withdrawn/develop/produce suffixes, so the scientist popup reads "Dr. Sahara assigned.". Update the main and compressed database copies through four translation overrides; retain existing names, wording, costs and confirmation behavior.
+- Reproduce the old joined text with the native confirmation renderer and verify the corrected three-pixel space in actual font packets. All 234 prompt cases fit (21 scientists, 48 catalog names); the maximum right edge is x=207 inside the x=256 content limit. The English-only rebuild and 468 native-sector EDC/ECC checks pass. All raw game bytes outside MAPMAIN match v0.9.10, preserving the issue #8 caption-cache fix, executable, font, movies/audio and saves. Both title copies show v0.9.11 and github.com/retro-trans.
+- Local upgrades from public v0.9.9 (142,333 bytes) and local v0.9.10 (13,097 bytes) round-trip to SHA-256 00af1da2fccb49a6085cbd48ba014f3ea927f7d674d3010795680f9a3130bbba. See `docs/issues_0.9.11.md`. Emulator confirmation remains pending; release requested 2026-11-30.
+
+## 0.9.10 (2026-11-29, local build, unreleased)
+- Fix issue #8: twenty translated battle-caption blocks, including AH-1S / Captain Sawa, exceeded the native 8 KB copy limit. Late captions read the opposite side's text cache, causing garbling and apparent response overlap. Share repeated complete strings and encode speaker names with existing extended font tokens; retain every caption index, spelling, body code, control and terminator. All blocks now fit, with a maximum of 8,016 bytes. Reject future blocks that still exceed the cache after packing.
+- Preserve the original cache layout, executable, font, portraits, save format and battle rules. Verify all 22,176 caption references, forty native two-cache load cases, eleven identical speaker renders, the English-only rebuild and earlier UI/terminology fixes. All 74 movie payloads and original audio remain unchanged; 28 translated streams decode and 62,928 sectors pass EDC/ECC. Both title copies show v0.9.10 and github.com/retro-trans.
+- The 135,739-byte local v0.9.9 upgrade round-trips to SHA-256 494abe71f95e39074eada4829fde221ef8c8563b3cde9fa6db0f48859e5b348d. See `docs/issues_0.9.10.md`. Emulator battle playback remains pending; no release requested.
+
+## Investigation (2026-11-29; no new build)
+- Investigate issue #7: the deployment columns are separate unit/form and character/pilot names. All ten reported human-unit names are also duplicated in the original Japanese database. Native interpreter fixtures confirm that transformed unit records instead show Gavan / Retsu Ichijouji, Shaider / Dai Sawamura and the Inazuman forms / Goro Watari. Original GUI code is unchanged; no game patch is required for this behavior. See `docs/issues_0.9.9_deployment_names.md`.
+- Posted the findings in issue #7 at the user's request, with the distinction between native field fixtures and an actual deployment-screen capture.
+
 ## 0.9.9 (2026-11-24)
 - Published v0.9.9 with exactly two bare original/public-v0.9.7 patches, the matching optional native-font compatibility ZIP and instructions (21 verified assets). Both patch round trips, uploaded/downloaded hashes, official package registration and all ten Automatic routes pass. Historical and unrelated catalog records are preserved. See `docs/releases/v0.9.9.md`.
 - Fix issue #6: shorten the Chapter 14, Father, victory text so its complete warning fits one static objective panel. Retain defeating all Makuu/Shocker forces, Machiko Shirakawa's full name and the condition that she dies if an Executive Monster reaches the Makuu base before Gavan. The previous wording inserted a dialogue page marker unsupported by the objective text drawer, leaving the death warning outside the visible text area. Mission logic and defeat conditions are unchanged.

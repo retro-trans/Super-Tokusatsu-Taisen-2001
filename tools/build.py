@@ -70,7 +70,7 @@ def main():
     import insert
     import repack
     import vwf_patch
-    files, tr = insert.build_all()
+    files, tr = insert.build_all(compact_battle=tuple(map(int,version.split('.'))) >= (0,9,10))
     font_2x_report=None
     if tuple(map(int,version.split('.'))) >= (0,3,31):
         import native_font2x

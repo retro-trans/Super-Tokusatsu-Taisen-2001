@@ -26,7 +26,7 @@ def main():
     import insert
     import vwf_patch
     from check_graphics_build import directory,read_file
-    files,tr=insert.build_all()
+    files,tr=insert.build_all(compact_battle=tuple(map(int,args.version.split('.'))) >= (0,9,10))
     if tuple(map(int,args.version.split('.'))) >= (0,3,31):
         import native_font2x
         native_font2x.patch_files(files,native_ui=tuple(map(int,args.version.split('.'))) >= (0,3,35))

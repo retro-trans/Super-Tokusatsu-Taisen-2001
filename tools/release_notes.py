@@ -31,6 +31,13 @@ def render_release_notes(version, previous_version, target_sha256, texture_count
 - **Father objective fits:** The full warning about Machiko Shirakawa fits one three-line objective panel. Mission rules and defeat conditions are unchanged ([#6](https://github.com/retro-trans/Super-Tokusatsu-Taisen-2001/issues/6)).
 - **Existing features retained:** The native font and shadows, translated artwork, movies/audio, Default / Gentle / Story modes and save format are unchanged from public v0.9.7. Both title copies display **v0.9.9** and **github.com/retro-trans**.
 - Includes the local v0.9.8 fix; v0.9.8 was not a public release. Upgrade directly from public v0.9.7.'''
+    cache_release=version=='0.9.11'
+    if cache_release:
+        summary='Version v0.9.11 repairs garbled battle captions and spacing in Lab confirmation messages.'
+        changes='''- **Battle captions repaired:** AH-1S / Captain Sawa and 19 other caption blocks exceeded the native 8 KB load limit. Repeated captions now share storage and speaker names use existing font tokens, keeping every block inside its own cache. Caption wording, body codes and battle rules are preserved ([#8](https://github.com/retro-trans/Super-Tokusatsu-Taisen-2001/issues/8)).
+- **Lab spacing corrected:** Confirmation messages now read "Dr. Sahara assigned." with a space. Assignment, withdrawal, development and production suffixes are corrected for every scientist/catalog name ([#9](https://github.com/retro-trans/Super-Tokusatsu-Taisen-2001/issues/9)).
+- **Existing fixes retained:** Includes the v0.9.9 Atefarina pronoun and Father objective repairs, native font/artwork, original movies/audio and Default / Gentle / Story settings. Both title copies display **v0.9.11** and **github.com/retro-trans**.
+- Includes local v0.9.10; that test build was not a public release. Upgrade directly from public v0.9.9.'''
     notes='''English translation of **Super Tokusatsu Taisen 2001** for PlayStation, Japanese release **SLPS-02863**.
 
 {summary} Translation covers the game end to end; campaign playtesting and fluent review remain in progress.
@@ -140,7 +147,10 @@ To use it optionally: open DuckStation's **Tools > Open Data Directory**, extrac
                             'Optional **STT2001-native-font-pack-v'+version+'.zip**, containing')
         notes=notes.replace('some battle callouts/logos remain Japanese.',
                             'the original main game logo remains Japanese, and 14 staff names await verified readings.')
-        if maintenance_release:
+        if cache_release:
+            notes=notes.replace('Both retained patches were applied and checked against the exact target image through Retro Trans Tools.',
+                                'Both retained patches were applied and checked against the exact target image through Retro Trans Tools. Checks cover all 22,176 caption references, 40 native two-cache loading cases, 11 identical speaker renders and 234 Lab confirmation cases. All 74 movie payloads/audio match public v0.9.9, and the 28 translated streams decode. Font-style/artwork audits retain their original v0.9.7 execution versions; exact native-asset comparisons and complete maintenance-delta checks bind them to this build.')
+        elif maintenance_release:
             notes=notes.replace('Both retained patches were applied and checked against the exact target image through Retro Trans Tools.',
                                 'Both retained patches were applied and checked against the exact target image through Retro Trans Tools. All 74 movie payloads and their audio are unchanged from public v0.9.7; the 28 translated streams decode successfully. Both corrected female dialogue variants, the untouched male variants and the native three-line objective drawing pass. Font-style and artwork audits from v0.9.7 remain applicable through exact byte comparisons; their original versions and the maintenance proof are included.')
         else:

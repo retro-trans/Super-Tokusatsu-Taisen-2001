@@ -686,7 +686,7 @@ def write_font(tim, extra=False, main=True, ex_x=256, native_values=True):
 
 
 # ---------------------------------------------------------------- main
-def build_all():
+def build_all(compact_battle=False):
     tr = Translator()
     files = {}
     import repack
@@ -713,6 +713,12 @@ def build_all():
     for i, e in enumerate(battle):
         if len(e) > 0x8438 and e[:4] == b"\x10\0\0\0" and struct.unpack_from("<I", e, 0x8434)[0] >> 16 == 0x800E:
             battle[i] = rebuild_overlay(e, 0x8434, "bquote", lambda off, ws: "11", tr, "BATTLE%04d" % i)
+            if compact_battle:
+                import battle_text_cache
+                battle[i], cache = battle_text_cache.pack_entry(battle[i], EF)
+                if cache:
+                    STATS['battle_cache_compacted_entries'] += 1
+                    STATS['battle_cache_bytes_saved'] += cache['before_bytes'] - cache['after_bytes']
     battle[540] = rebuild_encyc(battle[540], tr)
     STATS["encyc_bytes"] = len(battle[540])
     if len(battle[540]) > 0x1F000:

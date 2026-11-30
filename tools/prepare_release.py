@@ -44,7 +44,7 @@ def main():
         result=json.loads(path.read_text(encoding='utf-8'))
         result.update(applies_to_version=version,retained_from_version=args.maintenance_baseline,
                       retention_proof='MAINTENANCE-VERIFICATION.json',
-                      retention_scope='Original audit retained through exact native-asset comparisons; only the three explicitly audited dialogue rows and title version stamp changed.')
+                      retention_scope=maintenance.get('retention_scope','Original audit retained through exact native-asset comparisons; only the three explicitly audited dialogue rows and title version stamp changed.'))
         return result
     font=retained('font_verification');runtime=proof('runtime_balance_verification');story=proof('stronger_verification')
     native=proof('native_2x_verification')
@@ -56,8 +56,11 @@ def main():
     assert movie['all_checks_passed']
     if not movie['all_other_disc_bytes_identical']:
         assert movie.get('fixed_movie_allocation_unchanged') and 'audited separately' in movie['verification_scope']
-        assert proof('artwork_verification')['all_other_raw_disc_bytes_identical']
-        assert proof('font_effects_verification')['all_checks_passed']
+        if maintenance:
+            assert maintenance['all_native_changes_checked']
+        else:
+            assert proof('artwork_verification')['all_other_raw_disc_bytes_identical']
+            assert proof('font_effects_verification')['all_checks_passed']
         assert proof('font_metrics_verification')['all_checks_passed']
     expected_movies=sorted(int(x) for x in args.changed_movies.split(',') if x)
     assert movie['baseline']==args.baseline and movie['changed_movie_ids_from_baseline']==expected_movies
@@ -149,8 +152,17 @@ def main():
         write(dest/'FONT-STYLE-VERIFICATION.json',{'effects':retained('font_effects_verification'),'metrics':proof('font_metrics_verification')})
     if maintenance:
         write(dest/'MAINTENANCE-VERIFICATION.json',maintenance)
-        write(dest/'ISSUE5-VERIFICATION.json',json.loads((OUT/'STT2001_EN_v0.9.8_issue5_verification.json').read_text(encoding='utf-8')))
-        write(dest/'ISSUE6-VERIFICATION.json',proof('issue6_verification'))
+        if maintenance.get('issue_reports'):
+            import hashlib
+            for name, item in maintenance['issue_reports'].items():
+                path=OUT/item['file']
+                assert hashlib.sha256(path.read_bytes()).hexdigest()==item['sha256']
+                checked=json.loads(path.read_text(encoding='utf-8'))
+                assert checked['all_checks_passed']
+                write(dest/name,checked)
+        else:
+            write(dest/'ISSUE5-VERIFICATION.json',json.loads((OUT/'STT2001_EN_v0.9.8_issue5_verification.json').read_text(encoding='utf-8')))
+            write(dest/'ISSUE6-VERIFICATION.json',proof('issue6_verification'))
     write(dest/'UI-VERIFICATION.json',{'native_2x':native,'numeric_and_badges':numbers,'dialogue_clear':clear,'saved_names':saved})
     if issues:write(dest/'ISSUE-VERIFICATION.json',issues)
     write(dest/'RUNTIME-VERIFICATION.json',{'gameplay_and_saves':runtime,'story_and_menu':story})
