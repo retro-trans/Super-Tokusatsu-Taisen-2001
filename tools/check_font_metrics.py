@@ -32,7 +32,11 @@ def main():
     mm=repack.dat_entries(read_file(target,directory(target)['MAPMAIN.DAT']))
     oldmm=repack.dat_entries(read_file(old,directory(old)['MAPMAIN.DAT']))
     exe=read_file(target,directory(target)['SLPS_028.63'])
-    assert exe==read_file(old,directory(old)['SLPS_028.63']), 'Renderer/gameplay changed'
+    expected_exe=read_file(old,directory(old)['SLPS_028.63'])
+    if tuple(map(int,args.version.split('.'))) >= (0,9,12):
+        import deployment_text
+        expected_exe=deployment_text.patch_exe(expected_exe)
+    assert exe==expected_exe, 'Renderer/gameplay or unexpected deployment code changed'
     atlas=gfx.Tim(mm[7]).idx[:,:256]>>2
     oldatlas=gfx.Tim(oldmm[7]).idx[:,:256]>>2
     import ui_value_font
@@ -121,6 +125,8 @@ def main():
             'descenders_preserved':True,'flat_ink_samples_checked':checks,'renderer_byte_identical_to':'0.9.3',
             'small_native_hud_cells_preserved':len(ui_value_font.CODES),
             'native_only':True,'preview':str(preview.relative_to(ROOT)),'emulator_verified':False}
+    if tuple(map(int,args.version.split('.'))) >= (0,9,12):
+        result['executable_scope']='Font renderer unchanged from v0.9.3; exact separate deployment label/counter delta permitted and verified.'
     (out/('STT2001_EN_v'+args.version+'_font_metrics_verification.json')).write_bytes((json.dumps(result,indent=2)+'\n').encode())
     print(json.dumps(result,indent=2))
 

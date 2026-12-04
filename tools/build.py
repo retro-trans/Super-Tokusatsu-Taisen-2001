@@ -70,7 +70,8 @@ def main():
     import insert
     import repack
     import vwf_patch
-    files, tr = insert.build_all(compact_battle=tuple(map(int,version.split('.'))) >= (0,9,10))
+    files, tr = insert.build_all(compact_battle=tuple(map(int,version.split('.'))) >= (0,9,10),
+                                 compact_deployment=tuple(map(int,version.split('.'))) >= (0,9,12))
     font_2x_report=None
     if tuple(map(int,version.split('.'))) >= (0,3,31):
         import native_font2x
@@ -127,6 +128,9 @@ def main():
     if tuple(map(int,version.split('.'))) >= (0,9,1):
         import issue_ui
         exe = issue_ui.patch_exe(exe)
+    if tuple(map(int,version.split('.'))) >= (0,9,12):
+        import deployment_text
+        exe = deployment_text.patch_exe(exe)
     insert.check_default_names(files)
     files["SLPS_028.63"] = exe
     os.makedirs(os.path.join(ROOT, "work", "output"), exist_ok=True)

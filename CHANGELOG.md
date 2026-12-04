@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.12 (2026-12-04)
+- Fix issue #10: the deployment screen could exhaust its native 255 text objects, truncating "Select units to sortie." to "Sel" and overwriting existing name glyphs. Pack unit/pilot names and deployment labels with existing stable word tokens; preserve their wording, appearance, controls and saved-name IDs. Draw one `Lv.` column heading instead of ten repeated labels, keeping numeric levels and both name columns intact. Align the remaining-unit count with the level values to prevent overlap with `Left:`.
+- Reproduce the truncation and name-object overwrite from the reporter's v0.9.1 RAM. Verify four roster pages, reordered names, repeated native redraws, longest default human-name fixtures and identical English glyph packets. The English-only rebuild, both title stamps and 112,821 rebuilt/relocated sector parity checks pass. Earlier battle-caption/Lab fixes, fonts, movies/audio, gameplay and saves are preserved. See `docs/issues_0.9.12.md`. Emulator confirmation remains pending; release requested 2026-12-04.
+- The reported first page now uses 207/255 objects. All 38 fresh roster cases and 52 live page/retained redraw cases pass, as do 20 redraw/finalize cycles and 25 identical glyph renders. The 125,779-byte public-v0.9.11 upgrade round-trips through Retro Trans Tools to SHA-256 `6a9aecbc464f7ed9cd1818964031d8ab6c4f4cb217ebb2c1a866dd9f4f69ecfd`.
+
 ## 0.9.11 (2026-11-30)
 - Published v0.9.11 with exactly two bare original/public-v0.9.9 patches, the matching optional native-font compatibility ZIP and instructions (21 verified assets). Patch round trips, uploaded/downloaded hashes, official package registration and all 11 previous Automatic routes pass. Historical and unrelated catalog records are preserved. See `docs/releases/v0.9.11.md`.
 - Fix issue #9: add the missing separator to the Lab's assigned/withdrawn/develop/produce suffixes, so the scientist popup reads "Dr. Sahara assigned.". Update the main and compressed database copies through four translation overrides; retain existing names, wording, costs and confirmation behavior.

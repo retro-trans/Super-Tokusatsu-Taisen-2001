@@ -686,7 +686,7 @@ def write_font(tim, extra=False, main=True, ex_x=256, native_values=True):
 
 
 # ---------------------------------------------------------------- main
-def build_all(compact_battle=False):
+def build_all(compact_battle=False, compact_deployment=False):
     tr = Translator()
     files = {}
     import repack
@@ -732,9 +732,14 @@ def build_all(compact_battle=False):
     import ui_glyphs
     import intermission_layout
     db2 = intermission_layout.patch_database(ui_glyphs.patch_database(rebuild_table16(mm[2], "db", tr, fname="MAPMAIN0002")))
+    if compact_deployment:
+        import deployment_text
+        db2 = deployment_text.patch_database(db2, EF)
     mm[2] = db2
     blocks24 = cm_blocks_raw(mm[24])
     db24 = intermission_layout.patch_database(ui_glyphs.patch_database(rebuild_table16(blocks24[1][0], "db", tr)))
+    if compact_deployment:
+        db24 = deployment_text.patch_database(db24, EF)
     if len(db24) > 0xD000:
         PROBLEMS.append("database is %d bytes (limit 0xD000 at 0x800F3000)" % len(db24))
     STATS["db_bytes"] = len(db24)

@@ -17,12 +17,13 @@ and an ordinary in-game save if available.
 
 ## Play it
 
-The latest release is **[v0.9.11](https://github.com/retro-trans/Super-Tokusatsu-Taisen-2001/releases/tag/v0.9.11)**,
+The latest release is **[v0.9.12](https://github.com/retro-trans/Super-Tokusatsu-Taisen-2001/releases/tag/v0.9.12)**,
 with a full patch for the original Japanese disc and an upgrade from public
-English **v0.9.9**. It repairs garbled AH-1S / Captain Sawa battle captions
-and the same buffer limit in 19 other caption blocks. Lab confirmation
-messages now have proper spacing. It retains the earlier dialogue/objective
-fixes, native font/artwork, movies/audio, difficulty settings and save format.
+English **v0.9.11**. It repairs deployment prompts truncated to "Sel" and
+name letters overwritten when the menu ran out of text objects. One level
+column heading replaces the repeated labels, and the remaining-unit count
+no longer overlaps Left:. Earlier fixes, font/artwork, movies/audio,
+difficulty settings and save format are preserved.
 The native font and translated graphics require no texture pack.
 
 ### Apply
@@ -41,24 +42,24 @@ For CHD extraction, `chdman` comes with [MAME](https://www.mamedev.org/release.h
 you do not need to install or run MAME.
 
 You need your own Japanese disc image or the exact published English
-v0.9.9 output. Each release includes only the original-to-current and
+v0.9.12 output. Each release includes only the original-to-current and
 previous-public-to-current patches.
 
 | Your source image | Patch |
 |---|---|
-| Original Japanese SLPS-02863, single MODE2/2352 BIN | `STT2001-English-v0.9.11.xdelta` |
-| Published English v0.9.9 BIN | `STT2001-English-v0.9.9-to-v0.9.11.xdelta` |
+| Original Japanese SLPS-02863, single MODE2/2352 BIN | `STT2001-English-v0.9.12.xdelta` |
+| Published English v0.9.11 BIN | `STT2001-English-v0.9.11-to-v0.9.12.xdelta` |
 
 **Original Japanese disc:**
 
 ```sh
-xdelta3 -d -s "Super Tokusatsu Taisen 2001 (Japan).bin" STT2001-English-v0.9.11.xdelta "STT2001_EN_v0.9.11.bin"
+xdelta3 -d -s "Super Tokusatsu Taisen 2001 (Japan).bin" STT2001-English-v0.9.12.xdelta "STT2001_EN_v0.9.12.bin"
 ```
 
-**Already on public v0.9.9?** Use the smaller upgrade patch:
+**Already on public v0.9.11?** Use the smaller upgrade patch:
 
 ```sh
-xdelta3 -d -s "STT2001_EN_v0.9.9.bin" STT2001-English-v0.9.9-to-v0.9.11.xdelta "STT2001_EN_v0.9.11.bin"
+xdelta3 -d -s "STT2001_EN_v0.9.11.bin" STT2001-English-v0.9.11-to-v0.9.12.xdelta "STT2001_EN_v0.9.12.bin"
 ```
 
 Older English versions can follow intermediate public upgrades through
@@ -72,11 +73,11 @@ Both patches produce the same 725,316,816-byte image:
 | Image | SHA-256 |
 |---|---|
 | Original Japanese BIN | `219d9c4f64caf670b5e400612fa19677ed9a3f59a7ebdb72c12c425412795465` |
-| English v0.9.11 BIN | `00af1da2fccb49a6085cbd48ba014f3ea927f7d674d3010795680f9a3130bbba` |
+| English v0.9.12 BIN | `6a9aecbc464f7ed9cd1818964031d8ab6c4f4cb217ebb2c1a866dd9f4f69ecfd` |
 
-For manual patching, download `STT2001_EN_v0.9.11.cue.txt` from the release,
+For manual patching, download `STT2001_EN_v0.9.12.cue.txt` from the release,
 remove the final `.txt`, and place the resulting CUE beside
-`STT2001_EN_v0.9.11.bin`. Cold boot the CUE, then load an ordinary in-game
+`STT2001_EN_v0.9.12.bin`. Cold boot the CUE, then load an ordinary in-game
 save. Old emulator save states retain the previous executable and text in
 RAM. PSP users can convert the patched BIN/CUE with their usual PS1 EBOOT
 workflow.
@@ -93,7 +94,7 @@ The patches include the current font, small dark shadows and translated
 graphics. **No texture replacement is required.** Disable older font packs
 when testing the new appearance.
 
-The release also includes **STT2001-native-font-pack-v0.9.11.zip** for users
+The release also includes **STT2001-native-font-pack-v0.9.12.zip** for users
 who keep replacements enabled. Its 1,058 PNGs reproduce the finished native
 font and palettes at 4x nearest scaling. It does not introduce a different
 font or add detail beyond the native artwork, and does not replace the new
@@ -103,7 +104,7 @@ Optional installation: open DuckStation's **Tools > Open Data Directory**,
 extract the ZIP there, merging `textures/SLPS-02863/`, and keep `config.yaml`
 beside `replacements/`. Enable **Texture Cache** and **Texture Replacements**,
 then reload replacements or restart DuckStation. The package is pixel/ID
-checked against v0.9.11; emulator confirmation remains pending.
+checked against v0.9.12; emulator confirmation remains pending.
 
 ### Difficulty and weapon markers
 
@@ -245,8 +246,9 @@ The README and release-note layout follow
 
 ## Status
 
-Public **v0.9.11** adds fixes for issues #8 and #9, retaining the earlier
-repairs. See the [battle-caption audit](docs/issues_0.9.10.md) and
+Public **v0.9.12** fixes deployment text object exhaustion ([#10](https://github.com/retro-trans/Super-Tokusatsu-Taisen-2001/issues/10)), retaining the earlier
+repairs. See the [deployment audit](docs/issues_0.9.12.md),
+[battle-caption audit](docs/issues_0.9.10.md) and
 [Lab-spacing audit](docs/issues_0.9.11.md) for the targeted native checks.
 Emulator/hardware and complete campaign confirmation remain pending.
 

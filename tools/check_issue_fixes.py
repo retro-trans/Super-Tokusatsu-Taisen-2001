@@ -109,7 +109,11 @@ def main():
         expected_exe=bytearray(old_exe)
         expected_exe[mips.off(N.B):mips.off(N.LIMIT_B)]=native[mips.off(N.B):mips.off(N.LIMIT_B)]
         expected_exe=bytes(expected_exe)
-    assert exe == issue_ui.patch_exe(expected_exe), 'Unrelated executable/gameplay changes'
+    expected_exe = issue_ui.patch_exe(expected_exe)
+    if tuple(map(int,a.version.split('.'))) >= (0,9,12):
+        import deployment_text
+        expected_exe = deployment_text.patch_exe(expected_exe)
+    assert exe == expected_exe, 'Unrelated executable/gameplay changes'
     old_mm, mm = [repack.dat_entries(read_file(path, d['MAPMAIN.DAT']))
                   for path, d in ((before, old_dir), (after, new_dir))]
     terms=terminology(after,new_dir,mm,a.version)
@@ -197,6 +201,8 @@ def main():
             'brackets':brackets(draws,117),'native_numeric_reuse_cases':numeric_cases,
             'unchanged_gameplay_audio_files':unchanged,'terminology':terms,
             'executable_changes_only_two_pointers_and_reserved_labels':True,'emulator_playtest':False}
+    if tuple(map(int,a.version.split('.'))) >= (0,9,12):
+        report['executable_scope'] = 'Issue #2 response delta remains two pointers/reserved labels; the separate deployment caller/counter delta is also checked exactly.'
     target=out/('STT2001_EN_v'+a.version+'_issue_verification.json')
     target.write_bytes((json.dumps(report,indent=2)+'\n').encode())
     print(json.dumps(report,indent=2))

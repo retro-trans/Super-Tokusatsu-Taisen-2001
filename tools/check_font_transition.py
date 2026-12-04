@@ -76,9 +76,10 @@ def check_packets(game,data,meta,atlas):
     return len(expected)
 
 
-def render(data,atlas,pal):
+def render(data,atlas,pal,dialogue_panel=True):
     image=Image.new('RGB',(320,240),(18,30,30));draw=ImageDraw.Draw(image)
-    draw.rectangle((16,124,304,216),fill=(48,32,24),outline=(150,150,160),width=2)
+    if dialogue_panel:
+        draw.rectangle((16,124,304,216),fill=(48,32,24),outline=(150,150,160),width=2)
     for i in range(0,len(data),40):
         p=data[i:i+40];x,y=struct.unpack_from('<hh',p,8);right=struct.unpack_from('<h',p,16)[0]
         bottom=struct.unpack_from('<h',p,26)[0];u,v,clut=struct.unpack_from('<BBH',p,12)

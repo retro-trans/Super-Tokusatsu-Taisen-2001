@@ -38,6 +38,13 @@ def render_release_notes(version, previous_version, target_sha256, texture_count
 - **Lab spacing corrected:** Confirmation messages now read "Dr. Sahara assigned." with a space. Assignment, withdrawal, development and production suffixes are corrected for every scientist/catalog name ([#9](https://github.com/retro-trans/Super-Tokusatsu-Taisen-2001/issues/9)).
 - **Existing fixes retained:** Includes the v0.9.9 Atefarina pronoun and Father objective repairs, native font/artwork, original movies/audio and Default / Gentle / Story settings. Both title copies display **v0.9.11** and **github.com/retro-trans**.
 - Includes local v0.9.10; that test build was not a public release. Upgrade directly from public v0.9.9.'''
+    deployment_release=version=='0.9.12'
+    if deployment_release:
+        summary='Version v0.9.12 repairs truncated prompts and disappearing names on the deployment screen.'
+        changes='''- **Deployment text repaired:** Long English unit/pilot names could exhaust the 255 native text objects, cutting the selection prompt to "Sel" and overwriting name letters. Existing stable word tokens now reduce object use without changing the names, wording or font appearance ([#10](https://github.com/retro-trans/Super-Tokusatsu-Taisen-2001/issues/10)).
+- **Clearer level column:** A single yellow Lv. heading replaces the repeated labels beside each level. Both name columns and numeric levels are preserved. The remaining-unit count is aligned to avoid overlapping Left:.
+- **Existing fixes retained:** Includes the battle-caption cache, Lab spacing, Atefarina pronoun and Father objective repairs. Native font/artwork, original movies/audio, Default / Gentle / Story settings and save format are preserved. Both title copies display **v0.9.12** and **github.com/retro-trans**.
+- Upgrade directly from public v0.9.11. Cold boot the patched game and load a memory-card save; an old emulator save state restores the previous code and text objects.'''
     notes='''English translation of **Super Tokusatsu Taisen 2001** for PlayStation, Japanese release **SLPS-02863**.
 
 {summary} Translation covers the game end to end; campaign playtesting and fluent review remain in progress.
@@ -147,7 +154,10 @@ To use it optionally: open DuckStation's **Tools > Open Data Directory**, extrac
                             'Optional **STT2001-native-font-pack-v'+version+'.zip**, containing')
         notes=notes.replace('some battle callouts/logos remain Japanese.',
                             'the original main game logo remains Japanese, and 14 staff names await verified readings.')
-        if cache_release:
+        if deployment_release:
+            notes=notes.replace('Both retained patches were applied and checked against the exact target image through Retro Trans Tools.',
+                                'Both retained patches were applied and checked against the exact target image through Retro Trans Tools. The issue #10 fixture reproduces the truncated prompt and overwritten name glyph from the supplied v0.9.1 state. Checks cover 38 fresh/reordered rosters, 52 live page/retained redraw cases, 20 redraw cycles, 25 identical glyph renders and a long-name stress case. All 74 movie payloads/audio match public v0.9.11; the 28 translated streams decode. Historical font-style/artwork audits retain their original v0.9.7 execution versions and are bound to this build by exact asset and complete maintenance-delta checks.')
+        elif cache_release:
             notes=notes.replace('Both retained patches were applied and checked against the exact target image through Retro Trans Tools.',
                                 'Both retained patches were applied and checked against the exact target image through Retro Trans Tools. Checks cover all 22,176 caption references, 40 native two-cache loading cases, 11 identical speaker renders and 234 Lab confirmation cases. All 74 movie payloads/audio match public v0.9.9, and the 28 translated streams decode. Font-style/artwork audits retain their original v0.9.7 execution versions; exact native-asset comparisons and complete maintenance-delta checks bind them to this build.')
         elif maintenance_release:

@@ -26,7 +26,8 @@ def main():
     import insert
     import vwf_patch
     from check_graphics_build import directory,read_file
-    files,tr=insert.build_all(compact_battle=tuple(map(int,args.version.split('.'))) >= (0,9,10))
+    files,tr=insert.build_all(compact_battle=tuple(map(int,args.version.split('.'))) >= (0,9,10),
+                              compact_deployment=tuple(map(int,args.version.split('.'))) >= (0,9,12))
     if tuple(map(int,args.version.split('.'))) >= (0,3,31):
         import native_font2x
         native_font2x.patch_files(files,native_ui=tuple(map(int,args.version.split('.'))) >= (0,3,35))
@@ -68,6 +69,9 @@ def main():
     if tuple(map(int,args.version.split('.'))) >= (0,9,1):
         import issue_ui
         exe = issue_ui.patch_exe(exe)
+    if tuple(map(int,args.version.split('.'))) >= (0,9,12):
+        import deployment_text
+        exe = deployment_text.patch_exe(exe)
     files['SLPS_028.63']=exe
     assert not insert.PROBLEMS,insert.PROBLEMS
     build_name='STT2001_EN_v%s%s'%(args.version,'_balance' if args.balance else '')
